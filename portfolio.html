@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วัชรินทร์ ดวงศรี - วิกิพีเดีย</title>
+    <style>
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #202122;
+            background-color: #f6f6f6;
+        }
+
+        a {
+            color: #0645ad;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .wiki-container {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .wiki-sidebar {
+            width: 176px;
+            background-color: #f6f6f6;
+            padding: 1.5em 1em 1em 1.5em;
+            box-sizing: border-box;
+            flex-shrink: 0;
+            border-right: 1px solid #a7d7f9;
+        }
+
+        .wiki-logo {
+            font-family: Georgia, serif;
+            font-style: italic;
+            font-weight: bold;
+            font-size: 1.25rem;
+            color: #54595d;
+            text-align: center;
+            margin-bottom: 1.5em;
+            border-bottom: 1px solid #a2a9b1;
+            padding-bottom: 0.5em;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 1.5em 0;
+            font-size: 0.75rem;
+        }
+
+        .sidebar-menu-title {
+            color: #54595d;
+            font-weight: bold;
+            margin-bottom: 0.3em;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.4em;
+        }
+
+        .wiki-main {
+            flex-grow: 1;
+            background-color: #ffffff;
+            padding: 1.5em 2.5em 2.5em 2.5em;
+            box-sizing: border-box;
+            max-width: 1200px;
+        }
+
+        .wiki-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #a7d7f9;
+            padding-bottom: 0.5em;
+            margin-bottom: 1em;
+            font-size: 0.8rem;
+            color: #54595d;
+        }
+
+        .page-tabs {
+            display: flex;
+            border-bottom: 1px solid #a7d7f9;
+            margin-bottom: 1.5em;
+            font-size: 0.85rem;
+        }
+
+        .page-tabs div {
+            padding: 8px 12px 6px 12px;
+            border: 1px solid transparent;
+            border-bottom: none;
+            cursor: pointer;
+            margin-bottom: -1px;
+        }
+
+        .page-tabs .active {
+            background-color: #ffffff;
+            border-color: #a7d7f9;
+            border-bottom: 1px solid #ffffff;
+            font-weight: bold;
+        }
+
+        h1 {
+            font-family: 'Georgia', 'Times', serif;
+            font-size: 1.8rem;
+            font-weight: normal;
+            margin-top: 0;
+            margin-bottom: 0.25em;
+            border-bottom: 1px solid #a2a9b1;
+            padding-bottom: 0.25em;
+        }
+
+        .site-sub {
+            font-size: 0.8rem;
+            color: #54595d;
+            margin-bottom: 1.5em;
+            font-style: italic;
+        }
+
+        h2 {
+            font-family: 'Georgia', 'Times', serif;
+            font-size: 1.5rem;
+            font-weight: normal;
+            border-bottom: 1px solid #a2a9b1;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+            padding-bottom: 0.25em;
+        }
+
+        h3 {
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-top: 1.5em;
+            margin-bottom: 0.5em;
+        }
+
+        h4 {
+            font-size: 1.1rem;
+            font-weight: bold;
+            margin-top: 1.4em;
+            margin-bottom: 0.4em;
+        }
+
+        h5 {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-top: 1.2em;
+            margin-bottom: 0.3em;
+        }
+
+        h6 {
+            font-size: 0.9rem;
+            font-weight: bold;
+            margin-top: 1.2em;
+            margin-bottom: 0.3em;
+            color: #444444;
+        }
+
+        p {
+            margin: 0.5em 0 1em 0;
+            text-align: justify;
+        }
+
+        .toc {
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            padding: 15px;
+            display: inline-block;
+            min-width: 250px;
+            margin: 1em 0 1.5em 0;
+            font-size: 0.85rem;
+        }
+
+        .toc-title {
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .toc ul {
+            list-style: none;
+            padding-left: 0;
+            margin: 0;
+        }
+
+        .toc ul ul {
+            padding-left: 1.5em;
+        }
+
+        .toc-number {
+            color: #202122;
+            margin-right: 0.5em;
+            font-weight: bold;
+        }
+
+        .infobox {
+            border: 1px solid #a2a9b1;
+            background-color: #f8f9fa;
+            width: 280px;
+            float: right;
+            margin: 0 0 1em 1.5em;
+            padding: 5px;
+            font-size: 0.8rem;
+        }
+
+        .infobox-title {
+            font-size: 1rem;
+            font-weight: bold;
+            text-align: center;
+            background-color: #e2e8f0;
+            padding: 6px;
+            margin-bottom: 5px;
+        }
+
+        .infobox-image {
+            text-align: center;
+            background-color: #ffffff;
+            border: 1px solid #e2e8f0;
+            margin-bottom: 8px;
+            padding: 10px 0;
+        }
+
+        .infobox-image img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+        }
+
+        .infobox table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .infobox th {
+            text-align: left;
+            width: 35%;
+            padding: 4px 6px;
+            vertical-align: top;
+            border-top: 1px solid #eaecf0;
+            color: #54595d;
+        }
+
+        .infobox td {
+            padding: 4px 6px;
+            vertical-align: top;
+            border-top: 1px solid #eaecf0;
+        }
+
+        .wiki-footer {
+            margin-top: 3em;
+            border-top: 1px solid #a2a9b1;
+            padding: 1em 0;
+            font-size: 0.75rem;
+            color: #54595d;
+            clear: both;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="wiki-container">
+        <aside class="wiki-sidebar">
+            <div class="wiki-logo">วิกิพีเดีย</div>
+            <div class="sidebar-menu-title">การนำทาง</div>
+            <ul class="sidebar-menu">
+                <li><a href="#">หน้าหลัก</a></li>
+                <li><a href="#">สารบัญเนื้อหา</a></li>
+                <li><a href="#">บทความสุ่ม</a></li>
+            </ul>
+        </aside>
+
+        <main class="wiki-main">
+            <header class="wiki-header">
+                <div>ผู้เยี่ยมชมทั่วไป</div>
+                <div><a href="#">สร้างบัญชี</a> | <a href="#">เข้าสู่ระบบ</a></div>
+            </header>
+
+            <div class="page-tabs">
+                <div class="active">บทความ</div>
+                <div>อภิปราย</div>
+            </div>
+
+            <h1>วัชรินทร์ ดวงศรี</h1>
+            <div class="site-sub">จากวิกิพีเดีย สารานุกรมเสรีสำหรับประวัติและพอร์ตโฟลิโอ</div>
+
+            <aside class="infobox">
+                <div class="infobox-title">ประวัติบุคคล</div>
+                <div class="infobox-image">
+                    <img src="https://i.postimg.cc/vB8W1Rfb/me1.jpg" alt="วัชรินทร์ ดวงศรี">
+                </div>
+                <table>
+                    <tr>
+                        <th>ชื่อเต็ม</th>
+                        <td>วัชรินทร์ ดวงศรี (Watcharine Duangsri)</td>
+                    </tr>
+                    <tr>
+                        <th>เกิด</th>
+                        <td>20 มิถุนายน พ.ศ. 2540 (อายุ 29 ปี)</td>
+                    </tr>
+                    <tr>
+                        <th>ที่อยู่</th>
+                        <td>12/2 ต.หนองบัว อ.บ้านค่าย จ.ระยอง 21160</td>
+                    </tr>
+                    <tr>
+                        <th>อาชีพ</th>
+                        <td>วิศวกรซอฟต์แวร์, ช่างเทคนิคยานยนต์</td>
+                    </tr>
+                    <tr>
+                        <th>อีเมล</th>
+                        <td>inatbalthazar@gmail.com</td>
+                    </tr>
+                </table>
+            </aside>
+
+            <p>วัชรินทร์ ดวงศรี (Watcharine Duangsri) เป็นวิศวกรซอฟต์แวร์ชาวไทยและอดีตช่างเทคนิคยานยนต์ที่มีประสบการณ์สูงในแบรนด์ระดับโลกอย่าง Ford และ BYD ปัจจุบันเขาดำรงตำแหน่งวิศวกรซอฟต์แวร์ในโครงการ JSD Generation Thailand โดยเน้นการพัฒนา Full-Stack แอปพลิเคชันด้วยเทคโนโลยี MERN Stack และโครงการนวัตกรรมยานยนต์ไฟฟ้าส่วนบุคคล (EV)</p>
+
+            <nav class="toc">
+                <div class="toc-title">สารบัญ</div>
+                <ul>
+                    <li>
+                        <a href="#section-1"><span class="toc-number">1</span> ประวัติการทำงานและผลงาน</a>
+                        <ul>
+                            <li>
+                                <a href="#section-1-1"><span class="toc-number">1.1</span> สายงานพัฒนาเทคโนโลยีและซอฟต์แวร์</a>
+                                <ul>
+                                    <li>
+                                        <a href="#section-1-1-1"><span class="toc-number">1.1.1</span> วิศวกรซอฟต์แวร์ (JSD)</a>
+                                        <ul>
+                                            <li><a href="#section-1-1-1-1"><span class="toc-number">1.1.1.1</span> ทักษะและความเชี่ยวชาญหลัก</a></li>
+                                            <li><a href="#section-1-1-1-1-1"><span class="toc-number">1.1.1.1.1</span> โครงการเด่นและผลงานพัฒนา</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                            <li>
+                                <a href="#section-1-2"><span class="toc-number">1.2</span> สายงานเทคโนโลยีและอุตสาหกรรมยานยนต์</a>
+                                <ul>
+                                    <li>
+                                        <a href="#section-1-2-1"><span class="toc-number">1.2.1</span> ช่างเทคนิคยานยนต์และฝ่ายผลิต</a>
+                                        <ul>
+                                            <li><a href="#section-1-2-1-1"><span class="toc-number">1.2.1.1</span> บทบาทและความรับผิดชอบหลัก</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#section-2"><span class="toc-number">2</span> การศึกษา</a>
+                        <ul>
+                            <li>
+                                <a href="#section-2-1"><span class="toc-number">2.1</span> วุฒิการศึกษาและการฝึกอบรมทางวิชาชีพ</a>
+                                <ul>
+                                    <li>
+                                        <a href="#section-2-1-1"><span class="toc-number">2.1.1</span> สถาบันการศึกษาของรัฐ</a>
+                                        <ul>
+                                            <li><a href="#section-2-1-1-1"><span class="toc-number">2.1.1.1</span> วิทยาลัยเทคนิคธนบุรี (ปวส.)</a></li>
+                                            <li><a href="#section-2-1-1-1-1"><span class="toc-number">2.1.1.1.1</span> โรงเรียนระยองวิทยาคม (มัธยมปลาย)</a></li>
+                                        </ul>
+                                    </li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+            </nav>
+
+            <h2 id="section-1">ประวัติการทำงานและผลงาน</h2>
+            <p>เส้นทางอาชีพเริ่มต้นจากทักษะช่างเทคนิคอุตสาหกรรมยานยนต์ ก่อนจะผันตัวและพัฒนาทักษะเข้าสู่วงการวิศวกรรมซอฟต์แวร์โดยเน้นการใช้ตรรกะและการแก้ไขปัญหาขั้นสูง</p>
+
+            <h3 id="section-1-1">สายงานพัฒนาเทคโนโลยีและซอฟต์แวร์</h3>
+            <p>การพัฒนาเว็บแอปพลิเคชันอย่างเป็นระบบ การเขียนโครงสร้างฐานข้อมูลที่มีความคุ้มค่าและความเร็วในการประมวลผล</p>
+
+            <h4 id="section-1-1-1">วิศวกรซอฟต์แวร์ (JSD)</h4>
+            <p>ดำรงตำแหน่งวิศวกรซอฟต์แวร์ตั้งแต่ปี 2026 จนถึงปัจจุบันในโครงการ JSD Generation Thailand ออกแบบและส่งมอบแอปพลิเคชันที่มีคุณภาพแก่ลูกค้า</p>
+
+            <h5 id="section-1-1-1-1">ทักษะและความเชี่ยวชาญหลัก</h5>
+            <p>ความชำนาญในสแต็ก MERN (MongoDB, Express.js, React, Node.js) รวมถึงการเขียน API และระบบจัดการความปลอดภัยของผู้ใช้</p>
+
+            <h6 id="section-1-1-1-1-1">โครงการเด่นและผลงานพัฒนา</h6>
+            <p>ผลงานการออกแบบคู่มือแมวเหมียว (Cat Lover's Guide) หน้าเว็บพอร์ตโฟลิโอ และโครงการ Custom Electric Vehicle (EV) Design Project</p>
+
+            <h3 id="section-1-2">สายงานเทคโนโลยีและอุตสาหกรรมยานยนต์</h3>
+            <p>ประสบการณ์การทำงานกับบริษัทประกอบยานยนต์ไฟฟ้าและเครื่องยนต์สันดาปรายใหญ่ระดับสากล เพื่อรักษาคุณภาพการผลิตระดับสูงสุด</p>
+
+            <h4 id="section-1-2-1">ช่างเทคนิคยานยนต์และฝ่ายผลิต</h4>
+            <p>ทำงานเป็นช่างฝ่ายผลิตและประกอบระบบแชสซี (Chassis Assembly) ที่ Ford Motor Company (2020-2024) และบำรุงรักษาเครื่องจักรประกอบที่ BYD Auto (2024-2026)</p>
+
+            <h5 id="section-1-2-1-1">บทบาทและความรับผิดชอบหลัก</h5>
+            <p>ตรวจสอบและสอบเทียบระบบบังคับเลี้ยว ช่วงล่าง การตรวจข้อบกพร่องตามเกณฑ์ ISO 9001 และปรับปรุงอัตราการทำงานของเครื่องจักรกลในไลน์การผลิต</p>
+
+            <h2 id="section-2">การศึกษา</h2>
+            <p>ประวัติและข้อมูลการศึกษาในสายวิศวกรรมเทคโนโลยียานยนต์และวิทยาศาสตร์เพื่อเสริมสร้างทักษะการคำนวณ</p>
+
+            <h3 id="section-2-1">วุฒิการศึกษาและการฝึกอบรมทางวิชาชีพ</h3>
+            <p>ข้อมูลหลักสูตรที่สำเร็จการศึกษาจากสถาบันการศึกษาสายวิชาชีพและวิชาการในประเทศไทย</p>
+
+            <h4 id="section-2-1-1">สถาบันการศึกษาของรัฐ</h4>
+            <p>สถาบันการศึกษาที่ได้รับการยอมรับระดับประเทศในการผลิตช่างเทคนิคและวิศวกรชั้นนำ</p>
+
+            <h5 id="section-2-1-1-1">วิทยาลัยเทคนิคธนบุรี (ปวส.)</h5>
+            <p>วุฒิการศึกษาประกาศนียบัตรวิชาชีพชั้นสูง (ปวส.) สาขาเทคโนโลยียานยนต์ (ช่างยนต์) สำเร็จการศึกษาในปี 2020</p>
+
+            <h6 id="section-2-1-1-1-1">โรงเรียนระยองวิทยาคม (มัธยมปลาย)</h6>
+            <p>สำเร็จการศึกษาระดับมัธยมศึกษาตอนปลาย แผนการเรียนวิทยาศาสตร์-คณิตศาสตร์ ในปี 2013</p>
+
+            <footer class="wiki-footer">
+                <div>หน้านี้แก้ไขล่าสุดเมื่อวันที่ 15 กรกฎาคม 2569 เวลา 18:20 น.</div>
+                <div>เนื้อหาอนุญาตให้เผยแพร่ภายใต้สัญญาอนุญาตครีเอทีฟคอมมอนส์</div>
+            </footer>
+        </main>
+    </div>
+
+</body>
+</html>
